@@ -397,3 +397,216 @@ background-position: center;
     align-items: center;
     gap: 20px;  
 }
+
+/* This section is for my quote */
+
+.dashboard-cards{
+
+    position:absolute;
+
+    top:560px;
+    left:250px;
+
+    width:calc(100% - 280px);
+
+    display:grid;
+
+    grid-template-columns:280px 340px 1fr;
+
+    gap:20px;
+}
+
+/* Common Card */
+
+.dashboard-cards>div{
+
+    height:250px;
+
+    border:1px solid #ead9ff;
+
+    border-radius:22px;
+
+    background:white;
+
+    padding:22px;
+
+    box-sizing:border-box;
+
+    box-shadow:0 8px 30px rgba(0,0,0,.05);
+}
+.quote-card{
+
+    width:290px;
+
+    height:250px;
+}
+
+.mood-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:14px;
+
+    margin-top:15px;
+}
+
+.mood{
+
+    height:76px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border:1px solid #eee;
+
+    text-align:center;
+}
+
+.mood span{
+
+    margin-top:6px;
+
+    display:block;
+}
+/* Header */
+
+.card-title{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:15px;
+}
+
+.card-title h3{
+
+    margin:0;
+
+    font-size:24px;
+}
+
+/* Quote */
+
+.quote-body{
+
+    text-align:center;
+
+    position:relative;
+}
+
+.quote-body p{
+
+    font-size:20px;
+
+    line-height:1.5;
+}
+
+.quote-body h4{
+
+    color:#8d5cff;
+}
+
+.plant{
+
+    width:70px;
+
+    position:absolute;
+
+    right:0;
+
+    bottom:-10px;
+}
+
+.active{
+
+    border:2px solid #8d5cff;
+
+    background:#f6f2ff;
+}
+
+/* Music */
+
+.music-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    margin:20px 0;
+}
+
+.music-info img{
+
+    width:95px;
+
+    height:75px;
+
+    border-radius:14px;
+
+    object-fit:cover;
+}
+
+.controls{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:18px;
+}
+
+.controls button{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+}
+
+.play{
+
+    width:56px;
+
+    height:56px;
+}
+.progress{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.progress input{
+
+    flex:1;
+
+    accent-color:#8d5cff;
+}
+
+.music-card a{
+
+    text-decoration:none;
+
+    color:#8d5cff;
+
+    font-weight:bold;
+}
