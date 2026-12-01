@@ -9,211 +9,159 @@
 </head>
 <body>
     <nav class="navigation">
-        <img src="/images/midnight.png" class ="logo">
+        <img src="/images/midnight.png" class="logo" alt="Midnight Focus logo">
         <h3>Midnight <br> <span style="color: rgb(137, 36, 232);">Focus</span></h3>
         <div class="nav-button">
-            <span class ="bi bi-house-door"> Dashboard</span>
-            <span class ="bi bi-stopwatch"> Timer</span>
-            <span class = "bi bi-list-task"> Task</span>
-            <span class = "bi bi-bar-chart-line"> Statistic</span>
-            <span class = "bi bi-emoji-smile"> Mood</span>
-            <span class = "bi bi-gear"> Setting</span>
+            <span class="bi bi-house-door"> Dashboard</span>
+            <span class="bi bi-stopwatch"> Timer</span>
+            <span class="bi bi-list-task"> Task</span>
+            <span class="bi bi-bar-chart-line"> Statistic</span>
+            <span class="bi bi-emoji-smile"> Mood</span>
+            <span class="bi bi-gear"> Setting</span>
         </div>
-        <div class="quote">“Winning isn’t <br> everything,but wanting <br> to  win is.”</div>
-        <div class="social-icon"><span class="bi bi-github"></span>
+        <div class="quote">“Winning isn’t <br> everything, but wanting <br> to win is.”</div>
+        <div class="social-icon">
+            <span class="bi bi-github"></span>
             <span class="bi bi-twitter"></span>
             <span class="bi bi-instagram"></span>
         </div>
-
     </nav>
-    <!-- This is my greeting section  -->
+
+    <main class="main">
+    <!-- This is my greeting section -->
     <section class="greeting">
-
         <div class="name">
-            <h2>Good Evening, <span style="color:rgb(137, 36, 232);">Amisha!</span>🌙</h2>
-            <p class = "paragraph">Let's make today productive and amazing!✨</p>
+            <h2><span id="greeting-text">Good Evening</span>, <span style="color:rgb(137, 36, 232);">Amisha!</span>🌙</h2>
+            <p class="paragraph">Let's make today productive and amazing!✨</p>
         </div>
 
-        <div class = "clock">
-                <span class = "bi bi-clock time"> 8:45:30 PM</span>
-                <span class = "date">Monday, 15 september 2026</span>
+        <div class="greeting-right">
+            <div class="clock">
+                <span class="bi bi-clock clock-time" id="clock-time"> 8:45:30 PM</span>
+                <span class="date" id="clock-date">Monday, 15 September 2026</span>
+            </div>
+            <span class="bi bi-sun sun" id="sun-icon"></span>
         </div>
-        <span class = "bi bi-sun sun"></span>
     </section>
-    <!-- this is my pomodoro timer -->
-     <section class ="pomodoro">
-        <h2 class="timer"><span class = "bi bi-clock" style="color:rgb(137, 36, 232);"></span> Pomodoro Timer</h2>
+
+    <div class="middle-row">
+    <!-- This is my pomodoro timer -->
+    <section class="pomodoro">
+        <h2 class="timer"><span class="bi bi-clock" style="color:rgb(137, 36, 232);"></span> Pomodoro Timer</h2>
         <div class="break">
-            <span class ="active">Focus</span>
+            <span class="active">Focus</span>
             <span>Short break</span>
             <span>Long break</span>
         </div>
 
         <div class="focus_time">
-            <span class="time" style="color: black;">22:10</span>
-            <span class="focus">Focus Time</span>
+            <span class="timer-display" id="timer-display">25:00</span>
+            <span class="focus" id="timer-label">Focus Time</span>
         </div>
         <div class="buttons">
-            <button class="bi bi-play-fill" id="start">Start</button></span>
-            <button class="bi bi-pause-fill minibutton"></button></span>
-            <button class="bi bi-power minibutton"></button></span>
+            <button class="bi bi-play-fill" id="start"> Start</button>
+            <button class="bi bi-pause-fill minibutton" id="pause"></button>
+            <button class="bi bi-power minibutton" id="reset"></button>
         </div>
-     </section>
-     <section class="Tasks">   
-     </section>
-
-     <!-- This is my task section -->
-
-     <section class="Tasks">
-        <h2 id="heading">
-    <span>
-        <span class="bi bi-list-task" style="color:rgb(137, 36, 232);"></span>
-        Today's Task
-    </span>
-
-    <span style="color:rgb(137, 36, 232);">
-        4/7 Completed
-    </span>
-       </h2>
-        <div class="add_task">
-            <input id ="btn1" type="text" placeholder="Add a new Task..">
-            <input id = "btn2" type="button" value="Add">
-        </div>
-    <div class="task-list">
-        <div class="task completed">
-            <div class="left">
-                <span class="circle checked">✓</span>
-                <span class="text">Completed Javascript Project</span>
-            </div>
-            <div class="right">
-               <span class="time">10:00 AM</span>
-               <button class="menu-btn">⋮</button>
-            </div>
-            
-        </div>
-
-        <div class="task">
-            <div class="left">
-                <span class="circle"></span>
-                <span class="text">Study Data Structures</span>
-            </div>
-            <div class="right">
-                <span class="time">12:00 PM</span>
-                <button class="menu-btn">⋮</button>
-            </div>
-            
-            
-        </div>
-
-        <div class="task completed">
-            <div class="left">
-                <span class="circle checked">✓</span>
-                <span class="text">Read 20 pages of book</span>
-            </div>
-            <div class="right">
-                <span class="time">03:00 PM</span>
-                <button class="menu-btn">⋮</button>
-            </div>
-        </div>
-
-        <div class="task">
-            <div class="left">
-                <span class="circle"></span>
-                <span class="text">Practicing English Speaking</span>
-            </div>
-            <div class="right">
-                <span class="time">03:00 PM</span>
-                <button class="menu-btn">⋮</button>
-            </div>
-            
-        </div>
-
-    </div>    
     </section>
+
+    <!-- This is my task section -->
+    <section class="Tasks">
+        <h2 id="heading">
+            <span>
+                <span class="bi bi-list-task" style="color:rgb(137, 36, 232);"></span>
+                Today's Task
+            </span>
+            <span style="color:rgb(137, 36, 232);" id="task-count">2/4 Completed</span>
+        </h2>
+        <div class="add_task">
+            <input id="btn1" type="text" placeholder="Add a new Task..">
+            <input id="btn2" type="button" value="Add">
+        </div>
+        <div class="task-list" id="task-list">
+            <div class="task completed">
+                <div class="left">
+                    <span class="circle checked">✓</span>
+                    <span class="text">Completed Javascript Project</span>
+                </div>
+                <div class="right">
+                    <span class="task-time">10:00 AM</span>
+                    <button class="menu-btn">⋮</button>
+                </div>
+            </div>
+
+            <div class="task">
+                <div class="left">
+                    <span class="circle"></span>
+                    <span class="text">Study Data Structures</span>
+                </div>
+                <div class="right">
+                    <span class="task-time">12:00 PM</span>
+                    <button class="menu-btn">⋮</button>
+                </div>
+            </div>
+
+            <div class="task completed">
+                <div class="left">
+                    <span class="circle checked">✓</span>
+                    <span class="text">Read 20 pages of book</span>
+                </div>
+                <div class="right">
+                    <span class="task-time">03:00 PM</span>
+                    <button class="menu-btn">⋮</button>
+                </div>
+            </div>
+
+            <div class="task">
+                <div class="left">
+                    <span class="circle"></span>
+                    <span class="text">Practicing English Speaking</span>
+                </div>
+                <div class="right">
+                    <span class="task-time">03:00 PM</span>
+                    <button class="menu-btn">⋮</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+
     <section class="dashboard-cards">
 
-    <!-- Quote Card -->
-    <div class="quote-card">
-
-        <div class="card-title">
-            <span>❝</span>
-            <h3>Today's Quote</h3>
-            <span class="refresh">↻</span>
-        </div>
-
-        <div class="quote-body">
-            <p>"The only way to do great work is to love what you do."</p>
-            <h4>— Steve Jobs</h4>
-
-            <img src="images/plant.png" class="plant">
-        </div>
-
-    </div>
-
-    <!-- Mood Card -->
-
-    <div class="mood-card">
-
-        <div class="card-title">
-            <span>🎨</span>
-            <h3>Mood / Theme</h3>
-        </div>
-
-        <small>Choose your vibe</small>
-
-        <div class="mood-grid">
-
-            <div class="mood active">🌙<span>Night</span></div>
-            <div class="mood">🌧️<span>Rain</span></div>
-            <div class="mood">☕<span>Coffee</span></div>
-            <div class="mood">🌲<span>Forest</span></div>
-            <div class="mood">🌅<span>Sunset</span></div>
-            <div class="mood">✨<span>Focus</span></div>
-
-        </div>
-
-    </div>
-
-    <!-- Music Card -->
-
-    <div class="music-card">
-
-        <div class="card-title">
-            <h3>🎧 Focus Music</h3>
-            <a href="#">See All</a>
-        </div>
-
-        <div class="music-info">
-
-            <img src="images/music.jpg">
-
-            <div>
-                <h4>lofi vibes</h4>
-                <p>Chillhop Music</p>
+        <!-- Quote Card -->
+        <div class="quote-card">
+            <div class="card-title">
+                <span>❝</span>
+                <h3>Today's Quote</h3>
+                <span class="refresh" id="quote-refresh">↻</span>
             </div>
-
+            <div class="quote-body">
+                <p id="quote-text">"The only way to do great work is to love what you do."</p>
+                <h4 id="quote-author">— Steve Jobs</h4>
+                <img src="images/plant.png" class="plant" alt="">
+            </div>
         </div>
 
-        <div class="controls">
-
-            <button>⏮</button>
-            <button class="play">▶</button>
-            <button>⏭</button>
-
+        <!-- Mood Card -->
+        <div class="mood-card">
+            <div class="card-title">
+                <span>🎨</span>
+                <h3>Mood / Theme</h3>
+            </div>
+            <small>Choose your vibe</small>
+            <div class="mood-grid">
+                <div class="mood active">🌙<span>Night</span></div>
+                <div class="mood">🌧️<span>Rain</span></div>
+                <div class="mood">☕<span>Coffee</span></div>
+                <div class="mood">🌲<span>Forest</span></div>
+                <div class="mood">🌅<span>Sunset</span></div>
+                <div class="mood">✨<span>Focus</span></div>
+            </div>
         </div>
 
-        <div class="progress">
+    </section>
+    </main>
 
-            <span>12:32</span>
-
-            <input type="range">
-
-            <span>45:00</span>
-
-        </div>
-
-    </div>
-
-</section>
+    <script src="/script.js"></script>
 </body>
 </html>
