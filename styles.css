@@ -58,7 +58,7 @@ body {
     width: 142px;
     height: 92px;
     position: absolute;
-    left: -30px;
+    left: -40px;
     top: 17px;
 }
 
@@ -341,6 +341,14 @@ body {
     );
 }
 
+.Tasks {
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+        url(/images/Task-bg.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
 #heading {
     display: flex;
     justify-content: space-between;
@@ -462,6 +470,14 @@ body {
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
 }
 
+.dashboard-cards > .quote-card {
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
+        url(/images/quote-bg.svg);
+    background-size: cover;
+    background-position: center;
+}
+
 .card-title {
     display: flex;
     align-items: center;
@@ -495,12 +511,6 @@ body {
 
 .quote-body h4 { color: #8d5cff; }
 
-.plant {
-    width: 70px;
-    position: absolute;
-    right: -10px;
-    bottom: -20px;
-}
 
 .mood-grid {
     display: grid;
@@ -566,8 +576,23 @@ body {
 .bg-sunset { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-sunset.jpg), linear-gradient(135deg, #ffd3bd, #fff0f5); }
 .bg-focus  { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-focus\ .jpg),  linear-gradient(135deg, #fff3b8, #ffffff); }
 
+.dashboard-cards > .mood-card {
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.50)),
+        url(/images/mood-bg.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+/* mood buttons stay readable on top of the picture */
+.mood {
+    background: rgba(255, 255, 255, 0.7);
+}
+.mood.active {
+    background: #f6f2ff;
+}
+
 /* glass look for the boxes, so the picture shows softly behind them */
-.Tasks,
 .dashboard-cards > div,
 .clock {
     background: rgba(255, 255, 255, 0.82);
