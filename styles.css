@@ -14,7 +14,6 @@ body {
     grid-template-columns: 230px 1fr;
     gap: 24px;
     min-height: 100vh;
-    transition: background 0.6s;
 }
 
 .main {
@@ -59,7 +58,7 @@ body {
     width: 142px;
     height: 92px;
     position: absolute;
-    left: -40px;
+    left: -30px;
     top: 17px;
 }
 
@@ -535,14 +534,75 @@ body {
 }
 
 /* =====================================================
-   MOOD THEMES (page background)
+   MOOD BACKGROUNDS
+   Put your pictures in the images folder with these names:
+   bg-night.jpg, bg-rain.jpg, bg-coffee.jpg,
+   bg-forest.jpg, bg-sunset.jpg, bg-focus.jpg
+   If a picture is missing, the soft colour behind it shows.
    ===================================================== */
-body.theme-night  { background: linear-gradient(135deg, #f3edff, #ffffff); }
-body.theme-rain   { background: linear-gradient(135deg, #e3eef8, #f5f9ff); }
-body.theme-coffee { background: linear-gradient(135deg, #f3e7dc, #fffaf5); }
-body.theme-forest { background: linear-gradient(135deg, #e2f3e6, #f7fff8); }
-body.theme-sunset { background: linear-gradient(135deg, #ffe4d6, #fff0f5); }
-body.theme-focus  { background: linear-gradient(135deg, #fff9db, #ffffff); }
+body {
+    background: #f3edff;
+}
+
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.2s ease;   /* the smooth fade */
+}
+
+.bg-layer.show {
+    opacity: 1;
+}
+
+/* each layer = light white veil (so text stays readable) + photo + backup colour */
+.bg-night  { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-night.jpg),  linear-gradient(135deg, #e4d8ff, #ffffff); }
+.bg-rain   { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-rain.jpg),   linear-gradient(135deg, #cfe0f3, #f5f9ff); }
+.bg-coffee { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-coffee.jpg), linear-gradient(135deg, #ecd9c6, #fffaf5); }
+.bg-forest { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-forest.jpg), linear-gradient(135deg, #cfeed6, #f7fff8); }
+.bg-sunset { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-sunset.jpg), linear-gradient(135deg, #ffd3bd, #fff0f5); }
+.bg-focus  { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-focus\ .jpg),  linear-gradient(135deg, #fff3b8, #ffffff); }
+
+/* glass look for the boxes, so the picture shows softly behind them */
+.Tasks,
+.dashboard-cards > div,
+.clock {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+}
+
+.greeting .name {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(6px);
+    padding: 6px 16px 12px;
+    border-radius: 14px;
+}
+
+/* falling rain drops (only in Rain mood) */
+#rain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;   /* clicks go through the rain */
+    overflow: hidden;
+}
+
+.drop {
+    position: absolute;
+    top: -30px;
+    width: 2px;
+    height: 22px;
+    border-radius: 2px;
+    background: linear-gradient(transparent, rgba(90, 130, 190, 0.7));
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
 
 /* =====================================================
    RESPONSIVE (smaller screens)

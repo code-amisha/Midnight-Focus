@@ -272,24 +272,61 @@ quoteRefresh.addEventListener("click", showNextQuote);
 
 
 // =====================================================
-// 5. MOOD / THEME (changes page background, remembered)
+// 5. MOOD / THEME (background picture fades + rain effect)
 // =====================================================
 const moods = document.querySelectorAll(".mood");
 const themeNames = ["night", "rain", "coffee", "forest", "sunset", "focus"];
 
+// two background layers: one is visible, the other waits.
+// We put the new picture on the hidden one, then fade it in.
+const bgLayers = [document.getElementById("bg-a"), document.getElementById("bg-b")];
+let visibleLayer = 0;
+
+function changeBackground(name) {
+  const nextLayer = 1 - visibleLayer;           // the hidden one (0 -> 1, 1 -> 0)
+
+  bgLayers[nextLayer].className = "bg-layer bg-" + name;
+  void bgLayers[nextLayer].offsetWidth;          // small trick: lets the fade animation restart
+  bgLayers[nextLayer].classList.add("show");     // fade in new picture
+  bgLayers[visibleLayer].classList.remove("show"); // fade out old picture
+
+  visibleLayer = nextLayer;
+}
+
+// rain effect: create many small drops with random position and speed
+const rainBox = document.getElementById("rain");
+
+function startRain() {
+  rainBox.innerHTML = "";
+  for (let i = 0; i < 90; i++) {
+    const drop = document.createElement("span");
+    drop.className = "drop";
+    drop.style.left = Math.random() * 100 + "vw";
+    drop.style.animationDuration = 0.6 + Math.random() * 0.8 + "s";
+    drop.style.animationDelay = Math.random() * 2 + "s";
+    drop.style.opacity = 0.3 + Math.random() * 0.7;
+    rainBox.appendChild(drop);
+  }
+}
+
+function stopRain() {
+  rainBox.innerHTML = "";
+}
+
 function setMood(index) {
+  // move the purple border to the clicked mood
   moods.forEach(function (m) {
     m.classList.remove("active");
   });
   moods[index].classList.add("active");
 
-  // remove old theme classes and add the new one to <body>
-  themeNames.forEach(function (name) {
-    document.body.classList.remove("theme-" + name);
-  });
-  document.body.classList.add("theme-" + themeNames[index]);
+  const name = themeNames[index];
+  changeBackground(name);
 
-  localStorage.setItem("mood", index);
+  if (name === "rain") startRain();
+  else stopRain();
+
+  localStorage.setItem("mood", index); // remember it after refresh
 }
 
 moods.forEach(function (mood, index) {
