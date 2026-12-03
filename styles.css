@@ -566,7 +566,7 @@ body {
 .bg-coffee { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(images/bg-coffee.jpg), linear-gradient(135deg, #ecd9c6, #fffaf5); }
 .bg-forest { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(images/bg-forest.jpg), linear-gradient(135deg, #cfeed6, #f7fff8); }
 .bg-sunset { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(images/bg-sunset.jpg), linear-gradient(135deg, #ffd3bd, #fff0f5); }
-.bg-focus  { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(images/bg-focus\ .jpg),  linear-gradient(135deg, #fff3b8, #ffffff); }
+.bg-focus  { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(images/bg-focus.jpg),  linear-gradient(135deg, #fff3b8, #ffffff); }
 
 .dashboard-cards > .mood-card {
     background:
