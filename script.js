@@ -1,12 +1,4 @@
-// =====================================================
-// MIDNIGHT FOCUS - all the JavaScript
-// Each feature is in its own section so it's easy to read.
-// =====================================================
-
-
-// =====================================================
 // 1. LIVE CLOCK, DATE, GREETING + SUN/MOON ICON
-// =====================================================
 const clockTime = document.getElementById("clock-time");
 const clockDate = document.getElementById("clock-date");
 const greetingText = document.getElementById("greeting-text");
@@ -40,9 +32,7 @@ updateClock();
 setInterval(updateClock, 1000);
 
 
-// =====================================================
 // 2. POMODORO TIMER
-// =====================================================
 const timerDisplay = document.getElementById("timer-display");
 const timerLabel = document.getElementById("timer-label");
 const startBtn = document.getElementById("start");
@@ -57,11 +47,10 @@ const modes = [
   { name: "Long Break", minutes: 15 }
 ];
 
-let currentMode = 0;              // 0 = Focus, 1 = Short break, 2 = Long break
+let currentMode = 0;              
 let secondsLeft = modes[0].minutes * 60;
-let timerId = null;               // null means the timer is not running
+let timerId = null;              
 
-// turns 1500 seconds into "25:00"
 function formatTime(totalSeconds) {
   const min = Math.floor(totalSeconds / 60);
   const sec = totalSeconds % 60;
@@ -71,12 +60,11 @@ function formatTime(totalSeconds) {
 function showTimer() {
   timerDisplay.textContent = formatTime(secondsLeft);
   timerLabel.textContent = modes[currentMode].name;
-  // show the timer in the browser tab title while it runs
   document.title = timerId ? formatTime(secondsLeft) + " - Midnight Focus" : "Midnight Focus";
 }
 
 function startTimer() {
-  if (timerId !== null) return; // already running, do nothing
+  if (timerId !== null) return; 
 
   timerId = setInterval(function () {
     secondsLeft--;
@@ -111,7 +99,7 @@ function resetTimer() {
 function changeMode(index) {
   currentMode = index;
 
-  // move the purple "active" highlight to the clicked button
+
   modeButtons.forEach(function (btn) {
     btn.classList.remove("active");
   });
@@ -120,7 +108,7 @@ function changeMode(index) {
   resetTimer();
 }
 
-// a small "beep" sound made by the browser (no audio file needed)
+// a small "beep" sound made by the browser 
 function playBeep() {
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   const oscillator = audioCtx.createOscillator();
@@ -142,15 +130,14 @@ modeButtons.forEach(function (btn, index) {
 showTimer();
 
 
-// =====================================================
+
 // 3. TASKS (add, tick, delete, counter, saved in browser)
-// =====================================================
 const taskInput = document.getElementById("btn1");
 const addBtn = document.getElementById("btn2");
 const taskList = document.getElementById("task-list");
 const taskCount = document.getElementById("task-count");
 
-// load saved tasks, or use these if nothing is saved yet
+
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [
   { text: "Completed Javascript Project", time: "10:00 AM", done: true },
   { text: "Study Data Structures", time: "12:00 PM", done: false },
@@ -162,9 +149,9 @@ function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// draws all tasks on the page from the "tasks" array
+
 function renderTasks() {
-  taskList.innerHTML = ""; // clear the old list
+  taskList.innerHTML = "";
 
   tasks.forEach(function (task, index) {
     const div = document.createElement("div");
@@ -180,17 +167,17 @@ function renderTasks() {
         <button class="menu-btn" title="Delete task">⋮</button>
       </div>
     `;
-    // textContent keeps the page safe if someone types HTML in a task
+    
     div.querySelector(".text").textContent = task.text;
 
-    // click the circle or the text to mark done / not done
+   
     div.querySelector(".left").addEventListener("click", function () {
       tasks[index].done = !tasks[index].done;
       saveTasks();
       renderTasks();
     });
 
-    // click ⋮ to delete
+  
     div.querySelector(".menu-btn").addEventListener("click", function () {
       if (confirm('Delete "' + task.text + '"?')) {
         tasks.splice(index, 1);
@@ -202,7 +189,7 @@ function renderTasks() {
     taskList.appendChild(div);
   });
 
-  // update "2/4 Completed"
+  
   const doneCount = tasks.filter(function (t) { return t.done; }).length;
   taskCount.textContent = doneCount + "/" + tasks.length + " Completed";
 }
@@ -211,7 +198,7 @@ function addTask() {
   const text = taskInput.value.trim();
   if (text === "") {
     taskInput.focus();
-    return; // don't add empty tasks
+    return;
   }
 
   const time = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
@@ -223,7 +210,6 @@ function addTask() {
 }
 
 addBtn.addEventListener("click", addTask);
-// pressing Enter also adds the task
 taskInput.addEventListener("keydown", function (e) {
   if (e.key === "Enter") addTask();
 });
@@ -231,9 +217,8 @@ taskInput.addEventListener("keydown", function (e) {
 renderTasks();
 
 
-// =====================================================
+
 // 4. QUOTE OF THE DAY (click ↻ for a new one)
-// =====================================================
 const quoteText = document.getElementById("quote-text");
 const quoteAuthor = document.getElementById("quote-author");
 const quoteRefresh = document.getElementById("quote-refresh");
@@ -251,7 +236,7 @@ const quotes = [
 let quoteIndex = 0;
 
 function showNextQuote() {
-  // pick a random quote that is different from the current one
+ 
   let newIndex;
   do {
     newIndex = Math.floor(Math.random() * quotes.length);
@@ -271,14 +256,11 @@ function showNextQuote() {
 quoteRefresh.addEventListener("click", showNextQuote);
 
 
-// =====================================================
 // 5. MOOD / THEME (background picture fades + rain effect)
-// =====================================================
 const moods = document.querySelectorAll(".mood");
 const themeNames = ["night", "rain", "coffee", "forest", "sunset", "focus"];
 
-// two background layers: one is visible, the other waits.
-// We put the new picture on the hidden one, then fade it in.
+
 const bgLayers = [document.getElementById("bg-a"), document.getElementById("bg-b")];
 let visibleLayer = 0;
 
@@ -314,7 +296,7 @@ function stopRain() {
 }
 
 function setMood(index) {
-  // move the purple border to the clicked mood
+ 
   moods.forEach(function (m) {
     m.classList.remove("active");
   });
@@ -326,7 +308,7 @@ function setMood(index) {
   if (name === "rain") startRain();
   else stopRain();
 
-  localStorage.setItem("mood", index); // remember it after refresh
+  localStorage.setItem("mood", index); 
 }
 
 moods.forEach(function (mood, index) {
@@ -338,9 +320,8 @@ moods.forEach(function (mood, index) {
 setMood(Number(localStorage.getItem("mood")) || 0);
 
 
-// =====================================================
+
 // 6. SIDEBAR NAVIGATION + SOCIAL LINKS
-// =====================================================
 const navItems = document.querySelectorAll(".nav-button span");
 
 // where each menu item scrolls to (null = not built yet)

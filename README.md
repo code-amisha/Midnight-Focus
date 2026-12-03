@@ -4,7 +4,7 @@ A productivity dashboard that brings a Pomodoro timer, a to-do list, daily quote
 
 ![Midnight Focus screenshot](images/screenshot.png)
 
-**Live demo:** _add your link here_
+**Live demo:** 
 
 ## Features
 

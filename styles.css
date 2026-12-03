@@ -1,7 +1,3 @@
-/* =====================================================
-   PAGE LAYOUT (CSS Grid - no more position: absolute)
-   Sidebar on the left, everything else on the right.
-   ===================================================== */
 * {
     box-sizing: border-box;
 }
@@ -39,7 +35,7 @@ body {
 
 /* =====================================================
    SIDEBAR
-   ===================================================== */
+   */
 .navigation {
     position: sticky;
     top: 16px;
@@ -100,7 +96,7 @@ body {
     border-radius: 20px;
     background:
         linear-gradient(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.3)),
-        url(/images/quote.jpg);
+        url(images/quote.jpg);
     background-size: cover;
     background-position: center;
     color: gray;
@@ -108,7 +104,7 @@ body {
 }
 
 .social-icon {
-    margin-top: auto;   /* pushes icons to the bottom of the sidebar */
+    margin-top: auto;   
     padding-top: 15px;
     display: flex;
     gap: 20px;
@@ -134,9 +130,9 @@ body {
 .bi-twitter:hover   { transform: scale(1.2); color: #1DA1F2; }
 .bi-instagram:hover { transform: scale(1.2); color: #E1306C; }
 
-/* =====================================================
+/*
    GREETING + CLOCK
-   ===================================================== */
+   */
 .greeting {
     display: flex;
     justify-content: space-between;
@@ -169,7 +165,7 @@ body {
     border: solid 1px rgb(188, 186, 186);
     padding: 18px 24px;
     border-radius: 10px;
-    min-width: 260px;   /* stops the box from changing size as the time changes */
+    min-width: 260px;   
 }
 
 .clock-time {
@@ -197,9 +193,9 @@ body {
     align-items: center;
 }
 
-/* =====================================================
+/* 
    POMODORO
-   ===================================================== */
+   */
 .pomodoro {
     display: flex;
     flex-direction: column;
@@ -215,7 +211,7 @@ body {
             rgba(255, 255, 255, 0.55) 30%,
             rgba(255, 255, 255, 0) 80%
         ),
-        url(/images/pomo.jpg);
+        url(images/pomo.jpg);
     background-size: cover;
     background-position: center;
 }
@@ -237,7 +233,7 @@ body {
 .break span {
     padding: 12px 28px;
     border-radius: 16px;
-    border: 2px solid transparent;   /* same size when active, so nothing jumps */
+    border: 2px solid transparent;   
     cursor: pointer;
     transition: 0.3s;
     white-space: nowrap;
@@ -322,9 +318,9 @@ body {
     cursor: pointer;
 }
 
-/* =====================================================
+/* 
    TASKS
-   ===================================================== */
+  */
 .Tasks {
     display: flex;
     flex-direction: column;
@@ -344,7 +340,7 @@ body {
 .Tasks {
     background:
         linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
-        url(/images/Task-bg.jpg);
+        url(images/Task-bg.jpg);
     background-size: cover;
     background-position: center;
 }
@@ -390,7 +386,7 @@ body {
 .task-list {
     width: 90%;
     margin-top: 10px;
-    overflow-y: auto;   /* scroll inside the box when there are many tasks */
+    overflow-y: auto;   
     flex: 1;
 }
 
@@ -458,9 +454,9 @@ body {
     padding: 0;
 }
 
-/* =====================================================
+/* 
    QUOTE + MOOD CARDS
-   ===================================================== */
+  */
 .dashboard-cards > div {
     min-height: 250px;
     border: 1px solid #ead9ff;
@@ -473,7 +469,7 @@ body {
 .dashboard-cards > .quote-card {
     background:
         linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
-        url(/images/quote-bg.svg);
+        url(images/quote-bg.svg);
     background-size: cover;
     background-position: center;
 }
@@ -543,13 +539,9 @@ body {
     background: #f6f2ff;
 }
 
-/* =====================================================
+/*
    MOOD BACKGROUNDS
-   Put your pictures in the images folder with these names:
-   bg-night.jpg, bg-rain.jpg, bg-coffee.jpg,
-   bg-forest.jpg, bg-sunset.jpg, bg-focus.jpg
-   If a picture is missing, the soft colour behind it shows.
-   ===================================================== */
+    */
 body {
     background: #f3edff;
 }
@@ -561,14 +553,14 @@ body {
     background-size: cover;
     background-position: center;
     opacity: 0;
-    transition: opacity 1.2s ease;   /* the smooth fade */
+    transition: opacity 1.2s ease;   
 }
 
 .bg-layer.show {
     opacity: 1;
 }
 
-/* each layer = light white veil (so text stays readable) + photo + backup colour */
+
 .bg-night  { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-night.jpg),  linear-gradient(135deg, #e4d8ff, #ffffff); }
 .bg-rain   { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-rain.jpg),   linear-gradient(135deg, #cfe0f3, #f5f9ff); }
 .bg-coffee { background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/images/bg-coffee.jpg), linear-gradient(135deg, #ecd9c6, #fffaf5); }
@@ -579,7 +571,7 @@ body {
 .dashboard-cards > .mood-card {
     background:
         linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.50)),
-        url(/images/mood-bg.jpg);
+        url(images/mood-bg.jpg);
     background-size: cover;
     background-position: center;
 }
@@ -592,7 +584,7 @@ body {
     background: #f6f2ff;
 }
 
-/* glass look for the boxes, so the picture shows softly behind them */
+/* glass look for the boxes */
 .dashboard-cards > div,
 .clock {
     background: rgba(255, 255, 255, 0.82);
@@ -606,12 +598,12 @@ body {
     border-radius: 14px;
 }
 
-/* falling rain drops (only in Rain mood) */
+/* falling rain drops*/
 #rain {
     position: fixed;
     inset: 0;
     z-index: -1;
-    pointer-events: none;   /* clicks go through the rain */
+    pointer-events: none;   
     overflow: hidden;
 }
 
@@ -629,9 +621,9 @@ body {
     to { transform: translateY(110vh); }
 }
 
-/* =====================================================
+/*
    RESPONSIVE (smaller screens)
-   ===================================================== */
+    */
 
 /* tablets / small laptops: boxes go one under another */
 @media (max-width: 1100px) {
